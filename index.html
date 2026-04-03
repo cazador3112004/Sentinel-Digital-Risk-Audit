@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sentinel Digital Risk & Audit | Móvil</title>
+    <title>Sentinel Digital Risk & Audit | Mobile Pro</title>
     <style>
         :root {
             --azul-marino: #1A2F4B;
             --azul-cian: #00D4FF;
             --gris-acero: #707A8C;
             --blanco: #ffffff;
-            --fondo: #f8f9fa;
+            --fondo: #f0f2f5;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Segoe UI', system-ui, sans-serif;
             margin: 0;
             background-color: var(--fondo);
             color: var(--azul-marino);
-            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* --- Navegación Móvil --- */
+        /* --- Header y Menú Lateral --- */
         header {
             background-color: var(--azul-marino);
             color: var(--blanco);
@@ -35,179 +35,209 @@
             z-index: 1000;
         }
 
-        .logo-text b { font-size: 1.1rem; letter-spacing: 1px; }
-        .logo-text small { color: var(--azul-cian); display: block; font-size: 0.65rem; }
+        .logo-text b { font-size: 1.2rem; }
+        .logo-text small { color: var(--azul-cian); display: block; font-size: 0.6rem; letter-spacing: 1px; }
 
-        /* --- Hero Adaptativo --- */
+        .menu-icon { font-size: 1.8rem; cursor: pointer; color: var(--azul-cian); }
+
+        /* Panel Lateral (Sidebar) */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            right: 0;
+            background-color: var(--azul-marino);
+            overflow-x: hidden;
+            transition: 0.4s;
+            padding-top: 60px;
+        }
+
+        .sidebar a {
+            padding: 15px 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: white;
+            display: block;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar .closebtn {
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 36px;
+            color: var(--azul-cian);
+        }
+
+        /* --- Hero --- */
         .hero {
-            background: linear-gradient(rgba(26, 47, 75, 0.85), rgba(26, 47, 75, 0.85)), 
+            background: linear-gradient(rgba(26, 47, 75, 0.9), rgba(26, 47, 75, 0.9)), 
                         url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000');
             background-size: cover;
-            background-position: center;
-            padding: 60px 20px;
+            padding: 80px 25px;
             text-align: center;
             color: var(--blanco);
         }
 
-        .hero h1 { font-size: 1.8rem; margin-bottom: 15px; }
-        .hero p { font-size: 1rem; color: #e0e0e0; margin-bottom: 25px; }
-
-        /* --- Secciones --- */
-        section { padding: 40px 20px; }
-        h2 { text-align: center; font-size: 1.5rem; margin-bottom: 30px; position: relative; }
-        h2::after { content: ''; display: block; width: 50px; height: 3px; background: var(--azul-cian); margin: 10px auto; }
-
-        /* --- Tarjetas (Grid a Columna en móvil) --- */
-        .grid-equipo {
-            display: grid;
-            grid-template-columns: 1fr; /* Una sola columna por defecto */
-            gap: 20px;
-        }
-
-        @media (min-width: 768px) {
-            .grid-equipo { grid-template-columns: repeat(2, 1fr); } /* 2 columnas en tablets/PC */
-        }
-
-        .card {
-            background: var(--blanco);
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-left: 5px solid var(--azul-marino);
-        }
-
-        .card h3 { margin: 0; font-size: 1.2rem; }
-        .card .rol { color: var(--azul-cian); font-weight: bold; font-size: 0.9rem; display: block; margin-bottom: 10px; }
-
-        /* --- Botón y Modal --- */
-        .btn-cita {
+        .hero h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        .btn-principal {
             background: var(--azul-cian);
             color: var(--azul-marino);
-            width: 100%; /* Ancho completo en móvil para fácil clic con el pulgar */
-            padding: 18px;
             border: none;
-            border-radius: 8px;
+            padding: 18px 30px;
             font-weight: bold;
-            font-size: 1rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,212,255,0.4);
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,212,255,0.3);
+            width: 100%;
+            max-width: 300px;
+            transition: transform 0.2s;
+        }
+        .btn-principal:active { transform: scale(0.95); }
+
+        /* --- Secciones --- */
+        section { padding: 50px 25px; }
+        h2 { text-align: center; color: var(--azul-marino); margin-bottom: 40px; }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--azul-marino);
         }
 
+        .card .rol { color: var(--azul-cian); font-weight: bold; font-size: 0.9rem; }
+
+        /* --- Modal de Cita --- */
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            z-index: 2000;
-            padding: 20px;
-            box-sizing: border-box;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            backdrop-filter: blur(5px);
         }
 
         .modal-content {
             background: white;
-            padding: 25px;
-            border-radius: 15px;
-            margin-top: 50px;
-            max-width: 500px;
+            width: 90%;
+            max-width: 450px;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 20px;
             position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
         input, select {
             width: 100%;
             padding: 12px;
             margin: 10px 0 20px 0;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            box-sizing: border-box;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
         }
 
-        /* --- Footer --- */
-        footer {
-            background: var(--azul-marino);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-            font-size: 0.9rem;
-        }
+        footer { background: var(--azul-marino); color: white; padding: 40px; text-align: center; }
+
     </style>
 </head>
 <body>
+
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="#" onclick="closeNav()">Inicio</a>
+        <a href="#equipo" onclick="closeNav()">Nuestro Equipo</a>
+        <a href="#masti" onclick="closeNav()">Metodología MASTI</a>
+        <a href="#contacto" onclick="closeNav()">Contacto</a>
+    </div>
 
     <header>
         <div class="logo-text">
             <b>🛡️ SENTINEL</b>
             <small>DIGITAL RISK & AUDIT</small>
         </div>
-        <div style="font-size: 1.5rem;">☰</div> </header>
+        <div class="menu-icon" onclick="openNav()">☰</div>
+    </header>
 
     <section class="hero">
-        <h1>Vigilancia Técnica Integrada 🛡️</h1>
-        <p>Expertos en metodología <b>MASTI</b> para la evaluación de sistemas en Venezuela.</p>
-        <button class="btn-cita" onclick="abrirModal()">📅 AGENDAR AUDITORÍA</button>
+        <h1>Vigilancia Técnica de Élite 🛡️</h1>
+        <p>Aseguramos la integridad de su infraestructura con precisión de ingeniería.</p>
+        <button class="btn-principal" onclick="abrirModal()">📅 AGENDAR CITA</button>
     </section>
 
-    <section>
-        <h2>Nuestro Equipo Especializado 👥</h2>
-        <div class="grid-equipo">
-            <div class="card">
-                <h3>Moises Moreno</h3>
-                <span class="rol">Auditor Senior 🔍</span>
-                <p>Líder de proyecto y especialista en dictámenes técnicos.</p>
-            </div>
-            <div class="card">
-                <h3>Natham Gamarra</h3>
-                <span class="rol">Gerente de Auditoría 🏗️</span>
-                <p>Especialista en Planeación y Organización (Dominio PO).</p>
-            </div>
-            <div class="card">
-                <h3>Hugo Henrrique</h3>
-                <span class="rol">Auditor Junior 🛠️</span>
-                <p>Experto en Soporte e Infraestructura (Dominio SO).</p>
-            </div>
-            <div class="card">
-                <h3>Juan Isaac Párraga</h3>
-                <span class="rol">Auditor Junior 💾</span>
-                <p>Seguridad de Aplicaciones y Plataforma (Dominio PT).</p>
-            </div>
+    <section id="equipo">
+        <h2>Nuestro Equipo 👥</h2>
+        <div class="card">
+            <span class="rol">AUDITOR SENIOR 🔍</span>
+            <h3>Moises Moreno</h3>
+            <p>Especialista en dictámenes bajo norma MASTI y liderazgo técnico de campo.</p>
+        </div>
+        <div class="card">
+            <span class="rol">GERENTE DE AUDITORÍA 🏗️</span>
+            <h3>Natham Gamarra</h3>
+            <p>Experto en el dominio de Planeación y Organización (PO).</p>
         </div>
     </section>
 
-    <footer id="contacto">
+    <footer>
         <p><b>📧 SentinelDigitalRiskYAudit@gmail.com</b></p>
         <p>📞 0412-2793416</p>
-        <hr style="opacity: 0.2;">
-        <p>Socio Director: Ing. Leonardo Barreto</p>
-        <p style="font-size: 0.7rem; opacity: 0.6;">© 2026 Sentinel Digital Risk & Audit - UNEFA</p>
+        <p style="font-size: 0.7rem; opacity: 0.5; margin-top: 20px;">Socio Director: Ing. Leonardo Barreto<br>© 2026 Sentinel - UNEFA</p>
     </footer>
 
     <div id="modalCita" class="modal">
         <div class="modal-content">
-            <span onclick="cerrarModal()" style="position:absolute; right:20px; top:10px; font-size:30px; cursor:pointer;">&times;</span>
-            <h3>Solicitud de Cita 📑</h3>
-            <form onsubmit="enviarCita(event)">
-                <label>Empresa / Cliente:</label>
-                <input type="text" placeholder="Ej. UNEFA" required>
+            <span onclick="cerrarModal()" style="position:absolute; right:20px; top:15px; font-size:30px; cursor:pointer; color: var(--gris-acero);">&times;</span>
+            <h3 style="margin-top:0;">Agendar Evaluación 📑</h3>
+            
+            <form onsubmit="enviarSolicitud(event)">
+                <label>Nombre del Cliente / Empresa:</label>
+                <input type="text" placeholder="Ej. Banco de Venezuela" required>
                 
-                <label>Dominio a Evaluar (MASTI):</label>
+                <label>Seleccionar Fecha de Auditoría:</label>
+                <input type="date" required>
+                
+                <label>Dominio MASTI prioritario:</label>
                 <select>
-                    <option>Planeación (PO)</option>
-                    <option>Plataforma (PT)</option>
-                    <option>Soporte (SO)</option>
-                    <option>Subcontratación (SC)</option>
+                    <option>Soporte e Infraestructura (SO)</option>
+                    <option>Plataforma Tecnológica (PT)</option>
+                    <option>Planeación y Organización (PO)</option>
                 </select>
                 
-                <button type="submit" class="btn-cita">ENVIAR SOLICITUD ✅</button>
+                <button type="submit" class="btn-principal" style="width:100%; max-width: none;">ENVIAR SOLICITUD ✅</button>
             </form>
         </div>
     </div>
 
     <script>
+        // Funciones del Menú Lateral
+        function openNav() { document.getElementById("mySidebar").style.width = "250px"; }
+        function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
+
+        // Funciones del Modal
         function abrirModal() { document.getElementById('modalCita').style.display = 'block'; }
         function cerrarModal() { document.getElementById('modalCita').style.display = 'none'; }
-        function enviarCita(e) {
+
+        function enviarSolicitud(e) {
             e.preventDefault();
-            alert("¡Solicitud enviada! El Ing. Moises Moreno revisará su caso.");
+            alert("✅ ¡Solicitud agendada! El Ing. Moises Moreno y el equipo de Sentinel se comunicarán con usted.");
             cerrarModal();
+        }
+
+        // Cerrar modal si tocan fuera de él
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modalCita')) { cerrarModal(); }
         }
     </script>
 </body>
